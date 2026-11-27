@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шайлушай VPN — подписка</title>
+<style>
+:root{--bg:#070b16;--panel:#0e1526;--line:#1b2744;--text:#e8eefc;--muted:#8d9bbd;--blue:#2f7bff;--blue2:#5aa2ff;--ok:#38d39f;--err:#ff6b7a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:800;font-size:20px;letter-spacing:.2px}
+.logo b{color:var(--blue2)}
+.hero{padding:56px 0 40px;max-width:640px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:0 0 16px;font-weight:800}
+.hero p{color:var(--muted);font-size:18px;margin:0 0 28px}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--blue);color:#fff;font:600 16px inherit;font-family:inherit;padding:14px 26px;border-radius:12px;text-decoration:none;transition:background .15s}
+.btn:hover{background:#4a8dff}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,input:focus-visible,.plan:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.status{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;color:var(--ok);font-size:14px;background:#0b1f1c;border:1px solid #14403a;padding:6px 12px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(56,211,159,.6);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px rgba(56,211,159,0)}100%{box-shadow:0 0 0 0 rgba(56,211,159,0)}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+h2{font-size:28px;margin:48px 0 20px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:left;color:inherit;font:inherit;cursor:pointer;position:relative}
+.plan:hover{border-color:#2b3d68}
+.plan[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset,0 10px 40px -18px var(--blue)}
+.plan h3{margin:0 0 4px;font-size:18px}
+.price{font-size:36px;font-weight:800;margin:10px 0 2px}
+.price small{font-size:16px;color:var(--muted);font-weight:500}
+.per,.save{color:var(--muted);font-size:14px}
+.save{color:var(--blue2);font-weight:600}
+.tag{position:absolute;top:-11px;right:16px;background:var(--blue);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.checkout{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:20px;display:grid;gap:14px;max-width:520px}
+label{font-size:14px;color:var(--muted)}
+input{width:100%;margin-top:6px;background:#0a1020;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px 14px;font:inherit}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.row strong{font-size:22px}
+.msg{min-height:22px;font-size:14px}
+.msg.err{color:var(--err)}
+.result{display:none;background:#0b1a33;border:1px solid var(--blue);border-radius:16px;padding:24px;margin-top:20px;max-width:520px}
+.result code{display:block;word-break:break-all;background:#070b16;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;color:var(--blue2)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;color:var(--muted)}
+.how div{border-left:2px solid var(--line);padding-left:14px}
+.how b{color:var(--text);display:block;margin-bottom:4px}
+footer{margin:64px 0 32px;color:var(--muted);font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.feat div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.feat b{display:block;font-size:18px;margin-bottom:6px}
+.feat span{color:var(--muted)}
+.feat em{font-style:normal;color:var(--blue2);font-weight:700}
+.trial{background:linear-gradient(135deg,#0d1a38,#0e1526);border:1px solid var(--blue);border-radius:16px;padding:24px;max-width:520px;display:grid;gap:14px}
+.trial h2{margin:0;font-size:24px}
+.trial p{margin:0;color:var(--muted)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+.agree input{width:auto;margin:3px 0 0}
+.agree a,footer a{color:var(--blue2)}
+.btn.ghost{background:transparent;border:1px solid var(--line);margin-left:8px}
+.btn.ghost:hover{background:var(--panel)}
+@media(max-width:760px){.plans,.how,.feat{grid-template-columns:1fr}.plan{padding:20px}.btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo">Шайлушай <b>VPN</b></div><a class="btn" href="#plans">Купить</a></header>
+
+  <section class="hero">
+    <div class="status"><span class="dot"></span>Серверы работают</div>
+    <h1>Быстрый VPN без лишних настроек</h1>
+    <p>Оплатите тариф — ключ подписки появится на этой странице сразу после оплаты.</p>
+    <a class="btn" href="#plans">Выбрать тариф</a><a class="btn ghost" href="#trial">3 дня бесплатно</a>
+  </section>
+
+  <section>
+    <h2>О сервисе</h2>
+    <div class="feat">
+      <div><b>Протокол VLESS</b><span>Современный и быстрый протокол: высокая скорость и стабильное соединение без лишней нагрузки на устройство.</span></div>
+      <div><b>17 серверов</b><span>Выбирайте ближайший и самый быстрый. <em>7 серверов</em> умеют обходить глушилки — VPN работает там, где обычные подключения блокируются.</span></div>
+      <div><b>Добрая поддержка</b><span>Отвечаем по-человечески и помогаем с настройкой на любом устройстве.</span></div>
+      <div><b>Регулярные обновления</b><span>Улучшаем серверы и приложение, чтобы соединение оставалось быстрым и стабильным.</span></div>
+    </div>
+  </section>
+
+  <section id="trial" style="margin-top:48px">
+    <div class="trial">
+      <h2>Попробуйте 3 дня бесплатно</h2>
+      <p>Без оплаты и карты. Введите email — ключ пробной подписки появится сразу.</p>
+      <label>Email
+        <input id="trial-email" type="email" autocomplete="email" placeholder="you@example.com">
+      </label>
+      <label class="agree"><input type="checkbox" id="trial-agree"><span>Принимаю <a href="https://telegra.ph/Polzovatelskoe-soglashenie-10-27-45" target="_blank" rel="noopener">пользовательское соглашение</a> и <a href="https://telegra.ph/Politika-konfidencialnosti-10-27-105" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
+      <button class="btn" id="trial-btn">Получить пробный период</button>
+      <div class="msg" id="trial-msg" role="status"></div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <h2>Тарифы</h2>
+    <div class="plans" id="plans-list"></div>
+
+    <div class="checkout">
+      <div class="row"><span>Выбран тариф: <span id="sel-name"></span></span><strong id="sel-price"></strong></div>
+      <label>Email для чека и восстановления доступа
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+      </label>
+      <label class="agree"><input type="checkbox" id="agree"><span>Принимаю <a href="https://telegra.ph/Polzovatelskoe-soglashenie-10-27-45" target="_blank" rel="noopener">пользовательское соглашение</a> и <a href="https://telegra.ph/Politika-konfidencialnosti-10-27-105" target="_blank" rel="noopener">политику конфиденциальности</a></span></label>
+      <button class="btn" id="pay">Оплатить</button>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+
+    <div class="result" id="result">
+      <b id="res-title">Оплата прошла. Ваша подписка:</b>
+      <code id="sub-key"></code>
+      <button class="btn" id="copy">Скопировать</button>
+      <p class="per" id="sub-exp"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Как это работает</h2>
+    <div class="how">
+      <div><b>Выберите тариф</b>1 месяц, 3 месяца или год.</div>
+      <div><b>Оплатите</b>Вас перенаправит на страницу оплаты.</div>
+      <div><b>Получите ключ</b>Вернётесь сюда — ключ уже готов.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Поддержка: <a href="mailto:shailushayVPNSupp@gmail.com">shailushayVPNSupp@gmail.com</a></p>
+    <p><a href="https://telegra.ph/Polzovatelskoe-soglashenie-10-27-45" target="_blank" rel="noopener">Пользовательское соглашение</a> · <a href="https://telegra.ph/Politika-konfidencialnosti-10-27-105" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
+    <p>© Шайлушай VPN</p>
+  </footer>
+</div>
+
+<script>
+const PLANS=[
+  {id:'1m',name:'1 месяц',price:105,months:1},
+  {id:'3m',name:'3 месяца',price:250,months:3},
+  {id:'12m',name:'12 месяцев',price:650,months:12,tag:'Выгоднее всего'}
+];
+const BASE=105;
+let sel=PLANS[1];
+const $=id=>document.getElementById(id);
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+
+function render(){
+  $('plans-list').innerHTML=PLANS.map(p=>{
+    const full=BASE*p.months, save=full-p.price;
+    return `<button class="plan" data-id="${p.id}" aria-pressed="${p===sel}">
+      ${p.tag?`<span class="tag">${p.tag}</span>`:''}
+      <h3>${p.name}</h3>
+      <div class="price">${rub(p.price)}</div>
+      <div class="per">${Math.round(p.price/p.months)} ₽ в месяц</div>
+      ${save>0?`<div class="save">Экономия ${rub(save)}</div>`:'<div class="save">&nbsp;</div>'}
+    </button>`}).join('');
+  $('sel-name').textContent=sel.name;
+  $('sel-price').textContent=rub(sel.price);
+}
+$('plans-list').addEventListener('click',e=>{
+  const b=e.target.closest('.plan'); if(!b)return;
+  sel=PLANS.find(p=>p.id===b.dataset.id); render();
+});
+
+function say(t,err){const m=$('msg');m.textContent=t;m.className='msg'+(err?' err':'')}
+
+$('pay').addEventListener('click',async()=>{
+  const email=$('email').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)){say('Введите корректный email.',true);return}
+  if(!$('agree').checked){say('Подтвердите согласие с документами.',true);return}
+  $('pay').disabled=true; say('Создаём заказ…');
+  try{
+    const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:sel.id,email})});
+    const d=await r.json();
+    if(!r.ok||!d.payment_url)throw new Error(d.error||'Не удалось создать заказ');
+    localStorage.setItem('sv_order',d.order_id);
+    location.href=d.payment_url;
+  }catch(e){say(e.message+'. Попробуйте ещё раз.',true);$('pay').disabled=false}
+});
+
+function show(key,exp,title){
+  $('res-title').textContent=title;
+  $('sub-key').textContent=key;
+  $('sub-exp').textContent=exp?'Действует до '+new Date(exp).toLocaleDateString('ru-RU'):'';
+  $('result').style.display='block';
+  $('result').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('trial-btn').addEventListener('click',async()=>{
+  const m=$('trial-msg'),email=$('trial-email').value.trim();
+  const bad=t=>{m.textContent=t;m.className='msg err'};
+  if(!/^\S+@\S+\.\S+$/.test(email))return bad('Введите корректный email.');
+  if(!$('trial-agree').checked)return bad('Подтвердите согласие с документами.');
+  $('trial-btn').disabled=true;m.textContent='Создаём ключ…';m.className='msg';
+  try{
+    const r=await fetch('/api/trial',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+    const d=await r.json();
+    if(!r.ok||!d.subscription)throw new Error(d.error||'Не удалось выдать пробный период');
+    m.textContent='';show(d.subscription,d.expires,'Пробный период на 3 дня. Ваш ключ:');
+  }catch(e){bad(e.message)}
+  $('trial-btn').disabled=false;
+});
+
+async function checkOrder(){
+  const id=new URLSearchParams(location.search).get('order')||localStorage.getItem('sv_order');
+  if(!id)return;
+  $('plans').scrollIntoView();
+  for(let i=0;i<40;i++){
+    try{
+      const d=await (await fetch('/api/order/'+encodeURIComponent(id))).json();
+      if(d.status==='paid'&&d.subscription){
+        show(d.subscription,d.expires,'Оплата прошла. Ваша подписка:');
+        localStorage.removeItem('sv_order');
+        return;
+      }
+      if(d.status==='failed'){say('Оплата не прошла. Попробуйте снова.',true);return}
+      say('Ждём подтверждение оплаты…');
+    }catch(e){}
+    await new Promise(r=>setTimeout(r,3000));
+  }
+  say('Оплата ещё не подтверждена. Обновите страницу через минуту.',true);
+}
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('sub-key').textContent);$('copy').textContent='Скопировано'}catch(e){}
+});
+
+render(); checkOrder();
+</script>
+</body>
+</html>
