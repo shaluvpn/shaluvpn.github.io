@@ -5,7 +5,7 @@ const path = require('path');
 const crypto = require('crypto');
  
 const API_KEY = process.env.API_KEY;
-const API_BASE = process.env.API_BASE || 'https://s-25015.es15.h1clayd.shop/api';
+const API_BASE = process.env.API_BASE || 'https://my.h1cloud.cc/api/v1/servers/123/clients';
 const PAY_KEY = process.env.PAY_KEY; // cis_sec_... из кабинета CisPay
 const SHOP_ID = process.env.SHOP_ID; // UUID магазина из кабинета CisPay
 const CISPAY_BASE = 'https://api.cispay.app';
